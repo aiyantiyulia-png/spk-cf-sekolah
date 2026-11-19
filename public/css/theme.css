@@ -1,0 +1,361 @@
+/* =========================================
+   SPK CF Sekolah — Dark Futuristic Theme
+   Override Bootstrap 5 default components
+   ========================================= */
+
+/* PENTING: Bootstrap 5.3 memakai CSS Variable internal untuk mewarnai
+   komponen (table, card, dsb), bukan cuma background-color biasa.
+   Override variable-nya langsung supaya tidak kalah soal spesifisitas. */
+   
+:root, [data-bs-theme] {
+    --bs-body-bg: #0a0e1a;
+    --bs-body-color: #e8ecf7;
+    --bs-border-color: #2a3550;
+    --bs-emphasis-color: #e8ecf7;
+    --bs-secondary-color: #8b95b3;
+
+    --bs-table-bg: #121826;
+    --bs-table-color: #e8ecf7;
+    --bs-table-border-color: #2a3550;
+    --bs-table-striped-bg: rgba(255,255,255,0.03);
+    --bs-table-striped-color: #e8ecf7;
+    --bs-table-active-bg: rgba(255,255,255,0.06);
+    --bs-table-active-color: #e8ecf7;
+    --bs-table-hover-bg: rgba(255,255,255,0.05);
+    --bs-table-hover-color: #e8ecf7;
+
+    --bs-card-bg: #121826;
+    --bs-card-color: #e8ecf7;
+    --bs-card-border-color: #2a3550;
+
+    --bs-form-control-bg: #1a2235;
+}
+
+:root {
+    --bg-base: #0a0e1a;
+    --bg-surface: #121826;
+    --bg-surface-2: #1a2235;
+    --bg-elevated: #202a42;
+    --border-subtle: #2a3550;
+    --text-primary: #e8ecf7;
+    --text-muted: #8b95b3;
+    --accent-cyan: #00e5ff;
+    --accent-purple: #a855f7;
+    --accent-blue: #4f7cff;
+    --accent-green: #22e6a0;
+    --accent-red: #ff5470;
+    --accent-yellow: #ffcf5c;
+    --gradient-main: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    --shadow-glow: 0 0 24px rgba(79, 124, 255, 0.25);
+}
+
+body {
+    background: var(--bg-base);
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(79, 124, 255, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(168, 85, 247, 0.08), transparent 40%);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+}
+
+a { color: var(--accent-cyan); text-decoration: none; }
+a:hover { color: var(--accent-blue); }
+
+h1, h2, h3, h4, h5, h6 { color: var(--text-primary); font-weight: 600; }
+small, .text-muted { color: var(--text-muted) !important; }
+
+/* ===== Navbar ===== */
+.navbar {
+    background: var(--bg-surface) !important;
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.navbar-brand {
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+.navbar .nav-link { color: var(--text-primary) !important; }
+.navbar .nav-link:hover { color: var(--accent-cyan) !important; }
+.navbar .dropdown-menu {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+}
+.navbar .dropdown-item { color: var(--text-primary); }
+.navbar .dropdown-item:hover { background: var(--bg-elevated); color: var(--accent-cyan); }
+
+/* ===== Cards ===== */
+.card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    color: var(--text-primary);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card:hover {
+    border-color: var(--accent-blue);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+}
+.card-header {
+    background: var(--bg-surface-2) !important;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    border-radius: 14px 14px 0 0 !important;
+}
+.card-body { color: var(--text-primary); }
+
+.card.border-success {
+    border: 1px solid var(--accent-green) !important;
+    box-shadow: 0 0 30px rgba(34, 230, 160, 0.2);
+}
+.card.border-success, .card.border-success * {
+    color: var(--text-primary);
+}
+.bg-light { background: var(--bg-surface-2) !important; }
+
+/* ===== Buttons ===== */
+.btn-primary {
+    background: var(--gradient-main);
+    border: none;
+    box-shadow: 0 4px 14px rgba(79, 124, 255, 0.3);
+}
+.btn-primary:hover { filter: brightness(1.15); }
+.btn-success { background: var(--accent-green); border: none; color: #06281c; font-weight: 600; }
+.btn-danger { background: var(--accent-red); border: none; }
+.btn-warning { background: var(--accent-yellow); border: none; color: #3a2a00; font-weight: 600; }
+.btn-secondary { background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-primary); }
+.btn-secondary:hover { background: var(--border-subtle); color: var(--text-primary); }
+.btn-outline-primary { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+.btn-outline-primary:hover { background: var(--accent-cyan); color: #001018; }
+.btn-outline-secondary { color: var(--text-muted); border-color: var(--border-subtle); }
+.btn-outline-light { color: var(--text-primary); border-color: var(--border-subtle); }
+
+/* ===== Forms ===== */
+.form-control, .form-select {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    border-radius: 8px;
+}
+.form-control:focus, .form-select:focus {
+    background: var(--bg-surface-2);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.2);
+    color: var(--text-primary);
+}
+.form-control::placeholder { color: var(--text-muted); }
+.form-label { color: var(--text-primary); font-weight: 500; }
+.form-check-input { background-color: var(--bg-surface-2); border-color: var(--border-subtle); }
+.form-check-input:checked { background-color: var(--accent-blue); border-color: var(--accent-blue); }
+
+select.form-control option,
+select.form-select option {
+    background: var(--bg-surface-2);
+    color: var(--text-primary);
+}
+
+/* ===== Tables ===== */
+.table {
+    color: var(--text-primary) !important;
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-subtle) !important;
+}
+.table > :not(caption) > * > * {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border-bottom-color: var(--border-subtle) !important;
+    box-shadow: none !important;
+}
+.table thead > tr > * {
+    background-color: var(--bg-surface-2) !important;
+    color: var(--text-muted) !important;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+}
+.table td, .table th { border-color: var(--border-subtle) !important; vertical-align: middle; }
+.table-bordered { border: 1px solid var(--border-subtle) !important; }
+.table tbody tr:hover > * { background-color: var(--bg-surface-2) !important; }
+
+.bg-white {
+    background: var(--bg-surface) !important;
+    color: var(--text-primary);
+}
+
+/* ===== Badges ===== */
+.badge.bg-success { background: var(--accent-green) !important; color: #06281c; }
+.badge.bg-secondary { background: var(--bg-elevated) !important; color: var(--text-muted); }
+.badge.bg-danger { background: var(--accent-red) !important; }
+.badge.bg-info { background: rgba(0, 229, 255, 0.15) !important; color: var(--accent-cyan) !important; border: 1px solid var(--accent-cyan); }
+
+/* ===== Alerts ===== */
+.alert-success { background: rgba(34, 230, 160, 0.1); border: 1px solid var(--accent-green); color: var(--accent-green); }
+.alert-danger { background: rgba(255, 84, 112, 0.1); border: 1px solid var(--accent-red); color: var(--accent-red); }
+.alert-warning { background: rgba(255, 207, 92, 0.1); border: 1px solid var(--accent-yellow); color: var(--accent-yellow); }
+
+/* ===== Progress Bar ===== */
+.progress { background: var(--bg-surface-2); border-radius: 8px; }
+.progress-bar.bg-success { background: var(--accent-green) !important; }
+.progress-bar.bg-secondary { background: var(--accent-blue) !important; }
+
+/* ===== Narrative Box ===== */
+.narrative-box {
+    background: var(--bg-surface-2);
+    border-left: 4px solid var(--accent-blue);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 14px;
+    color: var(--text-primary);
+    white-space: pre-line;
+    line-height: 1.6;
+    max-width: 100%;
+    word-wrap: break-word;
+}
+.card.border-success .narrative-box {
+    border-left-color: var(--accent-green);
+}
+
+/* ===== Admin Layout (Sidebar Tetap/Fixed) ===== */
+.admin-layout {
+    display: flex;
+    align-items: flex-start;
+}
+.admin-sidebar {
+    background: var(--bg-surface) !important;
+    border-right: 1px solid var(--border-subtle);
+    width: 240px;
+    min-width: 240px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+    padding: 1rem;
+    z-index: 100;
+}
+.admin-content {
+    margin-left: 240px;
+    padding: 24px;
+    width: calc(100% - 240px);
+    min-width: 0;
+}
+.admin-sidebar .sidebar-brand {
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+.admin-sidebar .nav-link {
+    color: var(--text-muted) !important;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+    transition: all 0.2s ease;
+}
+.admin-sidebar .nav-link:hover {
+    background: var(--bg-surface-2);
+    color: var(--accent-cyan) !important;
+}
+.admin-sidebar .nav-link.active {
+    background: var(--gradient-main);
+    color: #fff !important;
+}
+
+/* Batasi lebar kolom teks panjang di tabel (misal isi narrative template)
+   supaya tidak mendorong layout melebar ke samping */
+.table td.text-wrap-cell {
+    max-width: 420px;
+    white-space: normal;
+    word-break: break-word;
+}
+.table-responsive { overflow-x: auto; }
+
+/* ===== Stat Cards (Dashboard) ===== */
+.stat-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+}
+.stat-card h2 {
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+
+/* ===== Pagination ===== */
+.pagination .page-link {
+    background: var(--bg-surface-2);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+}
+.pagination .page-link:hover {
+    background: var(--bg-elevated);
+    color: var(--accent-cyan);
+}
+.pagination .page-item.active .page-link {
+    background: var(--gradient-main);
+    border-color: var(--accent-blue);
+    color: #fff;
+}
+.pagination .page-item.disabled .page-link {
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+/* ===== Tema Terang (Light Mode) ===== */
+[data-theme="light"] {
+    --bg-base: #f4f6fb;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #eef1f8;
+    --bg-elevated: #e4e9f5;
+    --border-subtle: #d8dee9;
+    --text-primary: #1a2235;
+    --text-muted: #5c6580;
+
+    --bs-body-bg: #f4f6fb;
+    --bs-body-color: #1a2235;
+    --bs-border-color: #d8dee9;
+    --bs-table-bg: #ffffff;
+    --bs-table-color: #1a2235;
+    --bs-table-border-color: #d8dee9;
+    --bs-table-striped-bg: rgba(0,0,0,0.02);
+    --bs-table-hover-bg: rgba(0,0,0,0.03);
+    --bs-card-bg: #ffffff;
+    --bs-card-color: #1a2235;
+    --bs-form-control-bg: #eef1f8;
+}
+
+[data-theme="light"] body {
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(79, 124, 255, 0.04), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(168, 85, 247, 0.04), transparent 40%);
+}
+
+/* Tombol toggle tema */
+.theme-toggle-btn {
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+.theme-toggle-btn:hover {
+    border-color: var(--accent-blue);
+}

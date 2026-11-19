@@ -1,0 +1,72 @@
+Penjelasan Relasi Antar Tabel (Untuk Update ERD)
+
+Berikut semua tabel beserta relasinya sesuai implementasi terbaru.
+
+Daftar Tabel & Kolom Kunci
+Tabel	Primary Key	Foreign Key
+users	id	-
+stages	id	-
+recommendations	id	-
+criterion_categories	id	-
+criteria	id	stage_id, criterion_category_id
+criterion_values	id	criterion_id
+cf_rules	id	criterion_value_id, recommendation_id
+criterion_cf_rules	id	criterion_id, recommendation_id
+assessments	id	user_id, stage_id
+assessment_answers	id	assessment_id, criterion_id, criterion_value_id
+assessment_results	id	assessment_id, recommendation_id
+narrative_templates	id	recommendation_id (nullable)
+Relasi Satu per Satu
+
+1. users → assessments — One-to-Many
+FK: assessments.user_id → users.id. Satu siswa bisa mengisi kuisioner berkali-kali (riwayat), tapi satu assessment cuma milik satu siswa.
+
+2. stages → criteria — One-to-Many
+FK: criteria.stage_id → stages.id. Satu Level punya banyak pertanyaan; kalau nanti ada Level 2, kriterianya terpisah total dari Level 1 lewat kolom ini — inilah kunci fleksibilitas sistem.
+
+3. stages → assessments — One-to-Many
+FK: assessments.stage_id → stages.id. Setiap sesi pengisian tercatat milik Level yang mana, supaya laporan bisa difilter per Level.
+
+4. criterion_categories → criteria — One-to-Many
+FK: criteria.criterion_category_id → criterion_categories.id. Satu kategori (Nilai/Minat/Faktor Eksternal) menaungi banyak pertanyaan.
+
+5. criteria → criterion_values — One-to-Many
+FK: criterion_values.criterion_id → criteria.id. Satu pertanyaan punya banyak pilihan jawaban.
+
+6. criteria ↔ recommendations (lewat criterion_cf_rules) — Many-to-Many (dengan atribut tambahan)
+FK: criterion_cf_rules.criterion_id → criteria.id dan criterion_cf_rules.recommendation_id → recommendations.id.
+Ini hanya dipakai untuk pertanyaan tipe likert. Secara konsep ini many-to-many (1 pertanyaan bisa berhubungan dengan 3 rekomendasi, dan 1 rekomendasi dipengaruhi banyak pertanyaan), tapi diimplementasikan sebagai tabel penghubung eksplisit (bukan pivot polos) karena membawa data tambahan: mb, md, reasoning. Ada unique(['criterion_id','recommendation_id']) supaya 1 pasang kombinasi cuma boleh 1 baris.
+
+7. criterion_values ↔ recommendations (lewat cf_rules) — Many-to-Many (dengan atribut tambahan)
+FK: cf_rules.criterion_value_id → criterion_values.id dan cf_rules.recommendation_id → recommendations.id.
+Sama seperti nomor 6, tapi ini khusus untuk pertanyaan tipe category — 1 pilihan jawaban bisa berelasi ke 3 rekomendasi, masing-masing dengan mb, md, reasoning sendiri.
+
+8. assessments → assessment_answers — One-to-Many
+FK: assessment_answers.assessment_id → assessments.id. Satu sesi pengisian punya banyak baris jawaban (satu baris per pertanyaan yang dijawab).
+
+9. criteria → assessment_answers dan criterion_values → assessment_answers — One-to-Many (dari 2 sisi)
+FK: assessment_answers.criterion_id → criteria.id, assessment_answers.criterion_value_id → criterion_values.id. Ini mencatat pertanyaan mana yang dijawab dan pilihan apa yang dipilih siswa.
+
+10. assessments → assessment_results — One-to-Many
+FK: assessment_results.assessment_id → assessments.id. Satu sesi pengisian menghasilkan 3 baris hasil (satu per rekomendasi: Bekerja, Kuliah, Wirausaha), masing-masing dengan cf_value dan narrative.
+
+11. recommendations → assessment_results — One-to-Many
+FK: assessment_results.recommendation_id → recommendations.id. Satu rekomendasi bisa muncul di banyak hasil assessment siswa yang berbeda-beda.
+
+12. recommendations → narrative_templates — One-to-Many (nullable/opsional)
+FK: narrative_templates.recommendation_id → recommendations.id, boleh NULL. Kalau NULL, artinya template itu generik (berlaku untuk rekomendasi apapun) — itu sebabnya bukan NOT NULL, karena secara desain memang ada template yang tidak spesifik ke satu rekomendasi.
+
+Ringkasan Kardinalitas untuk ERD
+users            1 ──< N   assessments
+stages           1 ──< N   criteria
+stages           1 ──< N   assessments
+criterion_categories 1 ──< N  criteria
+criteria         1 ──< N   criterion_values
+criteria         N ──< >N  recommendations   (lewat criterion_cf_rules, hanya tipe likert)
+criterion_values N ──< >N  recommendations   (lewat cf_rules, hanya tipe category)
+assessments      1 ──< N   assessment_answers
+criteria         1 ──< N   assessment_answers
+criterion_values 1 ──< N   assessment_answers
+assessments      1 ──< N   assessment_results
+recommendations  1 ──< N   assessment_results
+recommendations  1 ──< N   narrative_templates (nullable FK)
